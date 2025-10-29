@@ -50,7 +50,11 @@ def compute_technical_features(df: pd.DataFrame) -> pd.DataFrame:
     df = pd.get_dummies(df, columns=["hour", "dayofweek"], drop_first=True)
 
     # Drop NaNs from rolling windows
-    df = df.dropna()
+    df.dropna(subset=["log_return"], inplace=True)
+
+    # Then forward-fill remaining NaNs (esp. indicators)
+    df.ffill(inplace=True)
+    df.bfill(inplace=True)
     return df
 
 
